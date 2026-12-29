@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/", icon: Home },
   { label: "Studio", href: "/studio", icon: Mic2 },
   { label: "Instruments", href: "/instruments", icon: Music2 },
-  { label: "My Creations", href: "/library", icon: FolderOpen },
+  { label: "My Library", href: "/library", icon: FolderOpen },
   { label: "Settings", href: "/settings", icon: Settings },
 ];
 
@@ -106,7 +106,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           <div className="flex items-center justify-between text-xs text-zinc-500">
             <span>DSP Engine</span>
             <span className="rounded bg-[#1a1a20] border border-[#272730] px-1.5 py-0.5 font-mono text-[10px] text-zinc-300">
-              Phase 1
+              v1.0
             </span>
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">

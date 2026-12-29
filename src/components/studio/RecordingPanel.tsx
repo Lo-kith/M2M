@@ -5,6 +5,7 @@ import { Download, Trash2, Play, Clock } from "lucide-react";
 import { useStudioStore, studioActions } from "@/store/studio-store";
 import { useMicrophone } from "@/hooks/useMicrophone";
 import { useAudioRecorder } from "@/hooks/useAudioRecorder";
+import { usePitchDetection } from "@/hooks/usePitchDetection";
 import { downloadWavBlob } from "@/lib/audio/audio-export";
 import { formatDuration, formatFileSize, formatTimestamp } from "@/lib/utils/time";
 import { Card } from "@/components/ui/Card";
@@ -14,10 +15,18 @@ import { RecordingTimer } from "@/components/studio/RecordingTimer";
 import { WaveformVisualizer } from "@/components/studio/WaveformVisualizer";
 import { RecordingControls } from "@/components/studio/RecordingControls";
 import { AudioPlayer, type AudioPlayerHandle } from "@/components/studio/AudioPlayer";
+import { LivePitchMeter } from "@/components/studio/LivePitchMeter";
 
 export function RecordingPanel() {
-  const { recordings, activeRecordingId, volume, selectedDeviceId, audioSettings } =
-    useStudioStore();
+  const {
+    recordings,
+    activeRecordingId,
+    volume,
+    selectedDeviceId,
+    audioSettings,
+    pitchAlgorithm,
+    silenceThreshold,
+  } = useStudioStore();
 
   const microphone = useMicrophone();
   const [playbackProgress, setPlaybackProgress] = useState(0);
@@ -59,6 +68,12 @@ export function RecordingPanel() {
 
   const combinedError = microphone.errorMessage || recorder.errorMessage;
   const isRecordingOrPaused = recorder.recordingState !== "idle";
+  const livePitch = usePitchDetection(
+    recorder.analyserNode,
+    recorder.recordingState === "recording",
+    pitchAlgorithm,
+    silenceThreshold
+  );
 
   return (
     <div className="space-y-6">
@@ -112,6 +127,11 @@ export function RecordingPanel() {
           activeRecording={activeRecording}
           playbackProgress={playbackProgress}
           onSeek={handleWaveformSeek}
+        />
+
+        <LivePitchMeter
+          pitch={livePitch}
+          active={recorder.recordingState === "recording"}
         />
 
         <RecordingControls

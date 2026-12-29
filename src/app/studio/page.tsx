@@ -2,16 +2,16 @@
 
 import React from "react";
 import Link from "next/link";
-import { Settings, Info } from "lucide-react";
+import { Settings } from "lucide-react";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { RecordingPanel } from "@/components/studio/RecordingPanel";
-import { Card } from "@/components/ui/Card";
+import { AnalysisStudioPanel } from "@/components/studio/AnalysisStudioPanel";
 
 export default function StudioPage() {
   return (
     <MainLayout
       title="Studio"
-      subtitle="Phase 1 · Microphone capture, live waveform, playback, and WAV export"
+      subtitle="Record, analyze pitch or rhythm, edit events, audition, and export"
       headerRight={
         <Link
           href="/settings"
@@ -24,23 +24,7 @@ export default function StudioPage() {
     >
       <div className="space-y-6">
         <RecordingPanel />
-
-        <Card className="flex items-start gap-3 bg-[#101014]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-zinc-500" />
-          <div className="space-y-1 text-xs leading-relaxed text-zinc-400">
-            <p className="font-medium text-zinc-300">Phase 1 Recording Engine</p>
-            <p>
-              Audio is captured directly as uncompressed mono PCM using an AudioWorklet
-              (with ScriptProcessor fallback) and exported as a standard RIFF WAV file at
-              your device&apos;s native sample rate. Microphone tracks stop immediately when
-              recording finishes or when you leave this screen.
-            </p>
-            <p className="text-zinc-500">
-              Pitch detection (YIN), MIDI note segmentation, and instrument playback are
-              scheduled for Phases 2–5.
-            </p>
-          </div>
-        </Card>
+        <AnalysisStudioPanel />
       </div>
     </MainLayout>
   );

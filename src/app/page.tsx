@@ -23,21 +23,21 @@ const WORKFLOW_STEPS = [
     title: "Capture mouth sounds",
     description:
       "Record humming, whistling, singing, or beatboxing directly in your browser at native sample rate.",
-    status: "Active · Phase 1",
+    status: "Ready · PCM Studio",
   },
   {
     icon: AudioWaveform,
     title: "Analyze pitch & rhythm",
     description:
-      "Traditional DSP algorithms (YIN, FFT, onset detection) extract notes, timing, and percussion hits.",
-    status: "Next · Phase 2–3",
+      "Pure DSP algorithms (YIN, Autocorrelation, FFT, onset detection) extract notes, timing, and percussion hits.",
+    status: "Ready · Web Worker",
   },
   {
     icon: Music2,
-    title: "Play any instrument",
+    title: "Edit, play & export",
     description:
-      "Reproduce your musical events through Piano, Flute, Guitar, Nadhaswaram, Thavil, or Drums.",
-    status: "Planned · Phase 4–5",
+      "Refine notes in the Piano Roll or Rhythm Timeline, switch instruments, save in IndexedDB, and export WAV/MIDI.",
+    status: "Ready · Local First",
   },
 ];
 
